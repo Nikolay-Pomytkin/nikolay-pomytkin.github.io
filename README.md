@@ -1,6 +1,6 @@
 # Nikolay Pomytkin · Portfolio
 
-This repository contains the source for my two-page portfolio and writing hub built with [Astro](https://astro.build/) and React. The site is statically generated and deployed to [nikolay.pomytkin.com](https://nikolay.pomytkin.com).
+This repository contains the source for my portfolio, built with [Astro](https://astro.build/) and deployed to [nikolay.pomytkin.com](https://nikolay.pomytkin.com).
 
 ## Getting started
 

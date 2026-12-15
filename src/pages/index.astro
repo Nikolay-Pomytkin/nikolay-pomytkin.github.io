@@ -1,16 +1,869 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero';
-import ExperienceTimeline from '../components/ExperienceTimeline';
-import AboutSection from '../components/AboutSection';
-import ProjectSpotlight from '../components/ProjectSpotlight';
-import Toolkit from '../components/Toolkit';
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikolay Pomytkin — Software Engineer in New York City</title>
+  <meta name="description" content="Nikolay Pomytkin — Software Engineer in New York City. Looking for hybrid or in-person software engineering roles in New York City." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root {
+      --bg: #ffffff;
+      --badge-bg: #f8f8fa;
+      --badge-hover: #eeeeee;
+      --ink-strong: #000000;
+      --ink: #111111;
+      --muted: #888888;
+      --rule: #eeeeee;
+      --rule-light: #f5f5f5;
+      --gutter: 77px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-<BaseLayout title="Nikolay Pomytkin · Software Engineer" description="Portfolio and writing by Nikolay Pomytkin, a New York City based software engineer.">
-  <Hero client:load />
-  <AboutSection client:load />
-  <ExperienceTimeline client:load />
-  <ProjectSpotlight client:load />
-  <Toolkit client:load />
-</BaseLayout>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--ink-strong);
+      outline-offset: 3px;
+      transition: none !important;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      background-color: var(--bg);
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      height: 220px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .js-animate .site-header::after {
+      transform: scaleX(0);
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .js-animate.is-loaded .site-header::after {
+      transform: scaleX(1);
+    }
+
+    .site-name {
+      font-size: 36px;
+      line-height: 42px;
+      font-weight: 400;
+      letter-spacing: -1.2px;
+      color: var(--ink-strong);
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .js-animate .site-name,
+    .js-animate .header-links {
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out) 150ms;
+    }
+
+    .js-animate.is-loaded .site-name,
+    .js-animate.is-loaded .header-links {
+      opacity: 1;
+    }
+
+    .contact-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 6px;
+      margin: 0 -6px;
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      border-radius: 2px;
+      transition: color 180ms ease, background-color 180ms ease;
+    }
+
+    .contact-link:hover {
+      color: var(--ink-strong);
+      background-color: var(--badge-bg);
+    }
+
+    .contact-link__label {
+      position: relative;
+      display: inline-block;
+    }
+
+    .contact-link__label::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--ink-strong);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .contact-link:hover .contact-link__label::after {
+      transform: scaleX(1);
+    }
+
+    .in-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-left: 4px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ink);
+      background-color: transparent;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .contact-link:hover .in-badge {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Main Column */
+    .main-column {
+      padding: 0 var(--gutter);
+    }
+
+    /* Intro */
+    .intro {
+      padding-top: 59px;
+    }
+
+    .role-title-wrap {
+      overflow: hidden;
+    }
+
+    .role-title {
+      font-size: 36px;
+      line-height: 42px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: var(--ink-strong);
+    }
+
+    .js-animate .role-title {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: transform 600ms var(--ease-out) 300ms, opacity 500ms var(--ease-out) 300ms;
+    }
+
+    .js-animate.is-loaded .role-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bio {
+      margin-top: 19px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .js-animate .bio {
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out) 420ms;
+    }
+
+    .js-animate.is-loaded .bio {
+      opacity: 1;
+    }
+
+    /* Sections */
+    .experience-section {
+      margin-top: 61px;
+    }
+
+    .education-section {
+      margin-top: 60px;
+    }
+
+    .section-heading {
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 400;
+      letter-spacing: -0.7px;
+      color: var(--ink-strong);
+    }
+
+    .experience-list {
+      margin-top: 20px;
+      list-style: none;
+    }
+
+    .education-list {
+      margin-top: 22px;
+      list-style: none;
+    }
+
+    /* Experience Rows */
+    .exp-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 104px;
+      padding: 18px 0 23px;
+    }
+
+    .exp-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .exp-row:last-child::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule-light);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .js-animate .exp-row::before {
+      transform: scaleX(0);
+      transition: transform 500ms var(--ease-out) var(--rule-delay, 0ms);
+    }
+
+    .js-animate .exp-row:last-child::after {
+      transform: scaleX(0);
+      transition: transform 500ms var(--ease-out) calc(var(--rule-delay, 0ms) + 70ms);
+    }
+
+    .js-animate .exp-row.is-visible::before,
+    .js-animate .exp-row.is-visible:last-child::after {
+      transform: scaleX(1);
+    }
+
+    .exp-row__left {
+      display: flex;
+      align-items: flex-start;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .company-badge {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      margin-right: 18px;
+      margin-top: 1px;
+      background-color: var(--badge-bg);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      line-height: 12px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      transition: background-color 160ms ease;
+    }
+
+    .exp-row:hover .company-badge {
+      background-color: var(--badge-hover);
+    }
+
+    .exp-row__body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .exp-row__title {
+      display: inline-block;
+      position: relative;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--ink-strong);
+    }
+
+    .exp-row__title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--ink-strong);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .exp-row:hover .exp-row__title::after {
+      transform: scaleX(1);
+    }
+
+    .exp-row__desc {
+      margin-top: 3px;
+      max-width: 820px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .exp-row__right {
+      flex: 0 0 204px;
+      width: 204px;
+      margin-left: 50px;
+      text-align: right;
+    }
+
+    .exp-row__company {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .exp-row__dates {
+      margin-top: 3px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .js-animate .exp-row__left,
+    .js-animate .exp-row__right {
+      opacity: 0;
+      transition: opacity 350ms var(--ease-out) calc(var(--rule-delay, 0ms) + 100ms);
+    }
+
+    .js-animate .exp-row.is-visible .exp-row__left,
+    .js-animate .exp-row.is-visible .exp-row__right {
+      opacity: 1;
+    }
+
+    /* Education Rows */
+    .edu-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 82px;
+      padding: 23px 0;
+    }
+
+    .edu-row::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: var(--rule);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .js-animate .edu-row::before {
+      transform: scaleX(0);
+      transition: transform 450ms var(--ease-out) var(--rule-delay, 0ms);
+    }
+
+    .js-animate .edu-row.is-visible::before {
+      transform: scaleX(1);
+    }
+
+    .edu-row__left {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .edu-row__degree {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      color: var(--ink-strong);
+    }
+
+    .edu-row__note {
+      margin-top: 19px;
+      max-width: 820px;
+      font-size: 14px;
+      line-height: 21px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .edu-row__right {
+      flex: 0 0 204px;
+      width: 204px;
+      margin-left: 50px;
+      text-align: right;
+    }
+
+    .edu-row__school,
+    .edu-row__years {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .edu-row__years {
+      margin-top: 3px;
+    }
+
+    .js-animate .edu-row__left,
+    .js-animate .edu-row__right {
+      opacity: 0;
+      transition: opacity 350ms var(--ease-out) calc(var(--rule-delay, 0ms) + 100ms);
+    }
+
+    .js-animate .edu-row.is-visible .edu-row__left,
+    .js-animate .edu-row.is-visible .edu-row__right {
+      opacity: 1;
+    }
+
+    /* Footer */
+    .site-footer {
+      height: 190px;
+      padding: 0 var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-email {
+      position: relative;
+      display: inline-block;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-strong);
+    }
+
+    .footer-email::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: var(--ink-strong);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .footer-email:hover::after {
+      transform: scaleX(1);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .js-animate .site-footer {
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out);
+    }
+
+    .js-animate .site-footer.is-visible {
+      opacity: 1;
+    }
+
+    /* Responsive: 700px and below */
+    @media (max-width: 700px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .site-header {
+        height: auto;
+        padding: 20px var(--gutter);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .site-name {
+        font-size: 26px;
+        line-height: 32px;
+        letter-spacing: -0.8px;
+      }
+
+      .header-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .contact-link {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .intro {
+        padding-top: 36px;
+      }
+
+      .role-title {
+        font-size: 27px;
+        line-height: 33px;
+        letter-spacing: -0.7px;
+      }
+
+      .bio {
+        font-size: 15px;
+        line-height: 22px;
+      }
+
+      .exp-row {
+        flex-direction: column;
+        min-height: 0;
+        padding: 22px 0;
+      }
+
+      .exp-row__right {
+        flex: none;
+        width: auto;
+        margin-left: 46px;
+        margin-top: 10px;
+        text-align: left;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 10px;
+      }
+
+      .exp-row__dates {
+        margin-top: 0;
+      }
+
+      .edu-row {
+        flex-direction: column;
+        min-height: 0;
+        padding: 22px 0;
+      }
+
+      .edu-row__right {
+        flex: none;
+        width: auto;
+        margin-left: 0;
+        margin-top: 10px;
+        text-align: left;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 10px;
+      }
+
+      .edu-row__years {
+        margin-top: 0;
+      }
+
+      .site-footer {
+        height: 150px;
+      }
+
+      .footer-email,
+      .footer-copy {
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js-animate .site-header::after,
+      .js-animate .site-name,
+      .js-animate .header-links,
+      .js-animate .role-title,
+      .js-animate .bio,
+      .js-animate .exp-row::before,
+      .js-animate .exp-row:last-child::after,
+      .js-animate .exp-row__left,
+      .js-animate .exp-row__right,
+      .js-animate .edu-row::before,
+      .js-animate .edu-row__left,
+      .js-animate .edu-row__right,
+      .js-animate .site-footer {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .contact-link__label::after,
+      .footer-email::after,
+      .exp-row__title::after {
+        transform: scaleX(1);
+        opacity: 0;
+        transition: opacity 120ms ease;
+      }
+
+      .contact-link:hover .contact-link__label::after,
+      .footer-email:hover::after,
+      .exp-row:hover .exp-row__title::after {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="sheet">
+    <header class="site-header">
+      <a href="#top" class="site-name">Nikolay Pomytkin</a>
+      <div class="header-links">
+        <a href="mailto:nik@pomytkin.com" class="contact-link">
+          <span class="contact-link__label">Email</span>
+        </a>
+        <a href="https://www.linkedin.com/in/nikolay-pomytkin" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <span class="contact-link__label">LinkedIn</span>
+          <span class="in-badge" aria-hidden="true">in</span>
+        </a>
+        <a href="https://github.com/Nikolay-Pomytkin" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <span class="contact-link__label">GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-column">
+      <section class="intro" aria-label="Introduction">
+        <div class="role-title-wrap">
+          <h1 class="role-title">Software Engineer in New York City</h1>
+        </div>
+        <p class="bio">Looking for hybrid or in-person software engineering roles in New York City.</p>
+      </section>
+
+      <section class="experience-section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section-heading">Experience</h2>
+        <ul class="experience-list">
+          <li class="exp-row" style="--rule-delay: 0ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">S</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Full-Stack Software Engineer</h3>
+                <p class="exp-row__desc">One of two primary backend engineers on a five-person team across mobile, web, and backend (React Native, Next.js, Hono). Scaled the backend to 10,000 signups a day, shipped agentic chat and a nudge system that brought back 30% of lapsed users, and the app reached #1 in its App Store category in the UK, Canada, and Ireland.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">Stealth AI Startup</div>
+              <div class="exp-row__dates">Nov 2025 – Jul 2026</div>
+            </div>
+          </li>
+
+          <li class="exp-row" style="--rule-delay: 70ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">C</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Software Engineer</h3>
+                <p class="exp-row__desc">Led end-to-end vendor compliance, inventory, and field-ops features that cut admin overhead for telecom contractors by hundreds of thousands annually. Built automated compliance tracking, a mobile field-reporting flow, and analytics that loaded 90% faster.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">Clad (YC W23)</div>
+              <div class="exp-row__dates">Nov 2024 – May 2025</div>
+            </div>
+          </li>
+
+          <li class="exp-row" style="--rule-delay: 140ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">C</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Senior Associate Software Engineer, Delivery Experience</h3>
+                <p class="exp-row__desc">Built load balancing for an automated PR platform that cut peak load on the GitHub Enterprise instance by 40% during release surges. Led cross-region disaster-recovery simulations that met a 5-minute RTO with Node.js AWS failover automation.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">Capital One</div>
+              <div class="exp-row__dates">Aug 2023 – Oct 2024</div>
+            </div>
+          </li>
+
+          <li class="exp-row" style="--rule-delay: 210ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">C</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Associate Software Engineer, Cloud Infrastructure Automation</h3>
+                <p class="exp-row__desc">Led the move of internal tooling to TypeScript and Vite, including React Router v6 and Vitest. Built an AWS provisioning app that cut setup from weeks to hours, and a metrics dashboard that reduced provisioning turnaround by 15%.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">Capital One</div>
+              <div class="exp-row__dates">Aug 2022 – Aug 2023</div>
+            </div>
+          </li>
+
+          <li class="exp-row" style="--rule-delay: 280ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">C</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Software Engineer Intern, Commercial Bank</h3>
+                <p class="exp-row__desc">Built a full-stack governance app in Go and Angular for a risk system used by 600+ underwriters daily, and an MVP audit-log service in Go and Kafka.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">Capital One</div>
+              <div class="exp-row__dates">May 2021 – Aug 2021</div>
+            </div>
+          </li>
+
+          <li class="exp-row" style="--rule-delay: 350ms;">
+            <div class="exp-row__left">
+              <div class="company-badge" aria-hidden="true">U</div>
+              <div class="exp-row__body">
+                <h3 class="exp-row__title">Head Instructor and Head TA</h3>
+                <p class="exp-row__desc">Head instructor for Building Web Apps with Python &amp; Flask, and head TA for Object-Oriented Programming I and II.</p>
+              </div>
+            </div>
+            <div class="exp-row__right">
+              <div class="exp-row__company">University of Maryland</div>
+              <div class="exp-row__dates">Jan 2020 – May 2022</div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="education-section" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="section-heading">Education</h2>
+        <ul class="education-list">
+          <li class="edu-row" style="--rule-delay: 0ms;">
+            <div class="edu-row__left">
+              <h3 class="edu-row__degree">B.S. Computer Science, B.A. Economics</h3>
+              <p class="edu-row__note">Dual degree.</p>
+            </div>
+            <div class="edu-row__right">
+              <div class="edu-row__school">University of Maryland, College Park</div>
+              <div class="edu-row__years">Aug 2018 – May 2022</div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="mailto:nik@pomytkin.com" class="footer-email">nik@pomytkin.com</a>
+      <span class="footer-copy">© 2026</span>
+    </footer>
+  </div>
+
+  <script is:inline>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        var body = document.body;
+        body.classList.add('js-animate');
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            body.classList.add('is-loaded');
+          });
+        });
+
+        var targets = document.querySelectorAll('.exp-row, .edu-row, .site-footer');
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.05,
+            rootMargin: '0px 0px -20px 0px'
+          });
+
+          targets.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          targets.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+      } catch (e) {
+        document.body.classList.remove('js-animate');
+      }
+    })();
+  </script>
+</body>
+</html>
