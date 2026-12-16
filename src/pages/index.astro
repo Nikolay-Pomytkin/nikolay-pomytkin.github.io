@@ -260,30 +260,21 @@
     .hero-headline {
       position: relative;
       z-index: 2;
-      max-width: 750px;
+      max-width: 16em;
       margin: 0 auto;
+      padding: 0 24px;
       text-align: center;
+      text-wrap: balance;
       font-size: 36px;
-      line-height: 42px;
+      line-height: 1.25;
       font-weight: 400;
       letter-spacing: -0.6px;
       color: var(--ink-primary);
     }
 
-    .hero-line-mask {
-      display: block;
-      overflow: hidden;
+    .keep {
+      white-space: nowrap;
     }
-
-    .hero-line {
-      display: block;
-      transform: translateY(105%);
-      animation: revealLine 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-line-1 { animation-delay: 150ms; }
-    .hero-line-2 { animation-delay: 240ms; }
-    .hero-line-3 { animation-delay: 330ms; }
 
     /* Currently Card */
     .currently-card {
@@ -334,6 +325,10 @@
       font-size: 16px;
       line-height: 22px;
       color: var(--ink-primary);
+    }
+
+    .currently-links .text-link {
+      margin-inline: 0.3em;
     }
 
     .text-link {
@@ -677,13 +672,8 @@
 
       .hero-headline {
         font-size: 29px;
-        line-height: 35px;
-        margin: 0 25px;
-      }
-
-      .hero-line-mask,
-      .hero-line {
-        display: inline;
+        line-height: 1.25;
+        max-width: 14em;
       }
 
       .currently-card {
@@ -838,11 +828,7 @@
       <canvas class="hero-canvas" id="hero-canvas"></canvas>
     </div>
 
-    <h1 class="hero-headline">
-      <span class="hero-line-mask"><span class="hero-line hero-line-1">Nikolay Pomytkin, Software Engineer based in</span></span>
-      <span class="hero-line-mask"><span class="hero-line hero-line-2">New York City. Looking for hybrid or in-person</span></span>
-      <span class="hero-line-mask"><span class="hero-line hero-line-3">software engineering roles in New York City.</span></span>
-    </h1>
+    <h1 class="hero-headline">Nikolay Pomytkin, Software Engineer based in New York City. Looking for hybrid or <span class="keep">in-person</span> software engineering roles in New York City.</h1>
 
     <aside class="currently-card" aria-label="Current status">
       <div class="currently-label-row">
@@ -851,10 +837,7 @@
       </div>
       <p class="currently-role">Software Engineer at Stealth AI Startup</p>
       <p class="currently-links">
-        You can find me on
-        <a href="https://github.com/Nikolay-Pomytkin" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
-        and
-        <a href="https://www.linkedin.com/in/nikolay-pomytkin" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+        You can find me on <a href="https://github.com/Nikolay-Pomytkin" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a> and <a href="https://www.linkedin.com/in/nikolay-pomytkin" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
       </p>
     </aside>
   </section>
